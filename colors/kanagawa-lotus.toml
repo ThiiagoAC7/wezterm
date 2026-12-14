@@ -25,10 +25,6 @@ quick_select_label_bg = { Color = "#e98a00" }
 quick_select_label_fg = { Color = "#1f1f28" }
 quick_select_match_bg = { Color = "#b5cbd2" }
 quick_select_match_fg = { Color = "#545464" }
-input_selector_label_bg = { Color = "#e4d794" }
-input_selector_label_fg = { Color = "#545464" }
-launcher_label_bg = { Color = "#e4d794" }
-launcher_label_fg = { Color = "#545464" }
 
 [colors.indexed]
 16 = "#e98a00"
