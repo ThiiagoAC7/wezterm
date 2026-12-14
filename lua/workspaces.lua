@@ -10,15 +10,28 @@ local function switch_to(window, name)
   )
 end
 
+local function workspace_names()
+  local names = wezterm.mux.get_workspace_names()
+  -- keep default as workspace 1
+  for i, name in ipairs(names) do
+    if name == "default" then
+      table.remove(names, i)
+      table.insert(names, 1, name)
+      break
+    end
+  end
+  return names
+end
+
 function M.switch_by_index(window, index)
-  local name = wezterm.mux.get_workspace_names()[index]
+  local name = workspace_names()[index]
   if name then
     switch_to(window, name)
   end
 end
 
 function M.cycle(window, delta)
-  local names = wezterm.mux.get_workspace_names()
+  local names = workspace_names()
   if #names < 2 then
     return
   end
