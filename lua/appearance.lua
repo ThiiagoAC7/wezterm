@@ -16,16 +16,27 @@ local function load_schemes()
 	return schemes
 end
 
+local function font_with_fallback(weight, italic)
+	local style = italic and "Italic" or "Normal"
+	return wezterm.font_with_fallback({
+		{ family = "OpenMono", weight = weight, stretch = "ExtraCondensed", style = style },
+		{ family = "OpenMono Nerd", weight = weight, style = style },
+	})
+end
+
 function M.apply(config)
 	config.color_schemes = load_schemes()
 	config.color_scheme = "Kanagawa Dragon"
 
 	config.window_decorations = "RESIZE"
-	config.font = wezterm.font_with_fallback({
-		{ family = "OpenMono", stretch = "ExtraCondensed" },
-		"OpenMono Nerd",
-	})
+	config.font = font_with_fallback("Regular", false)
+	config.font_rules = {
+		{ intensity = "Bold", italic = false, font = font_with_fallback("Bold", false) },
+		{ intensity = "Bold", italic = true, font = font_with_fallback("Bold", true) },
+	}
 	config.font_size = 16
+	-- match Ubuntu slight hinting to preserve 1px stems and 10px cell width
+	config.freetype_load_target = "Light"
 	config.warn_about_missing_glyphs = false
 
 	config.enable_tab_bar = true
